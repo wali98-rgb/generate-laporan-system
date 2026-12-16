@@ -27,14 +27,14 @@ const kanan = (isi, lebar, opsi) =>
 const baris = (tinggi, cells) =>
   new TableRow({ height: { value: tw(tinggi), rule: 'exact' }, cantSplit: true, children: cells });
 
-// Deretan gambar di tengah sel. Sel tanpa gambar dibiarkan kosong.
-function selGambar(daftar, lebar, opsi) {
-  const w = lebar > 900 ? 140 : 147; // piksel
-  const foto = new Paragraph({
+// Satu paragraf per baris gambar, di tengah sel
+function selGambar(barisGambar, lebar, opsi) {
+  const [w, h] = lebar > 900 ? [140, 89] : [147, 93]; // piksel
+  const foto = barisGambar.map((daftar) => new Paragraph({
     alignment: AlignmentType.CENTER,
-    children: daftar.map((data) => new ImageRun({ type: 'jpg', data, transformation: { width: w, height: 186 } }))
-  });
-  return sel([foto], lebar, opsi);
+    children: daftar.map((data) => new ImageRun({ type: 'jpg', data, transformation: { width: w, height: h } }))
+  }));
+  return sel(foto.length ? foto : [p('')], lebar, opsi);
 }
 
 function tabel(data, h) {

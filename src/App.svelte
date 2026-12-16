@@ -34,8 +34,8 @@
   async function kompres(file) {
     const img = await createImageBitmap(file);
     const c = document.createElement('canvas');
-    c.width = 400;
-    c.height = 505;
+    c.width = 420;
+    c.height = 266;
     const ctx = c.getContext('2d');
     ctx.fillStyle = 'white';
     ctx.fillRect(0, 0, c.width, c.height);
@@ -47,7 +47,7 @@
   }
 
   async function pilihGambar(e, p, mulai) {
-    const files = [...e.target.files].slice(0, 13 - mulai);
+    const files = [...e.target.files].slice(0, 26 - mulai);
     for (const [n, f] of files.entries()) form.gambar[`img_${p}_${mulai + n}`] = await kompres(f);
     e.target.value = '';
   }
@@ -127,11 +127,11 @@
       <label>Tugas (satu baris satu tugas, maksimal 15)
         <textarea rows="8" bind:value={form.tugas[p]}></textarea>
       </label>
-      <label>Unggah banyak gambar sekaligus
+      <label>Unggah banyak gambar sekaligus (maksimal 26)
         <input type="file" accept="image/*" multiple onchange={(e) => pilihGambar(e, p, 0)} />
       </label>
       <div class="foto">
-        {#each Array(13) as _, i}
+        {#each Array(26) as _, i}
           {@const key = `img_${p}_${i}`}
           <div>
             <label class="slot">
@@ -160,7 +160,7 @@
   input:not([type='file']), select, textarea { width: 100%; box-sizing: border-box; padding: 8px; }
   fieldset { margin-top: 20px; }
   .foto { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; }
-  .slot { aspect-ratio: 266 / 336; background: #d9d9d9; display: grid; place-items: center; cursor: pointer; overflow: hidden; }
+  .slot { aspect-ratio: 266 / 168; background: #d9d9d9; display: grid; place-items: center; cursor: pointer; overflow: hidden; }
   .slot img { width: 100%; height: 100%; object-fit: cover; }
   button { padding: 8px 14px; margin: 4px 4px 4px 0; }
   .galat { color: #b00; }

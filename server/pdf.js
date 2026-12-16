@@ -59,10 +59,13 @@ function gambarHalaman(doc, data, h) {
 
   area.forEach(([x, y, lebar, tinggi, w], k) => {
     kotak(doc, x, y, lebar, tinggi);
-    const daftar = h.gambar[k];
-    const awal = x + (lebar - daftar.length * w) / 2; // rata tengah
-    daftar.forEach((buffer, i) => {
-      doc.image(buffer, awal + i * w, y + (tinggi - 336) / 2, { fit: [w, 336], align: 'center', valign: 'center' });
+    const baris = h.gambar[k];
+    const atas = y + (tinggi - baris.length * 168) / 2; // rata tengah vertikal
+    baris.forEach((daftar, r) => {
+      const kiri = x + (lebar - daftar.length * w) / 2; // rata tengah horizontal
+      daftar.forEach((buffer, i) => {
+        doc.image(buffer, kiri + i * w, atas + r * 168, { fit: [w, 168], align: 'center', valign: 'center' });
+      });
     });
   });
 }

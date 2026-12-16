@@ -4,7 +4,7 @@ export const BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'J
 
 // Sebar gambar yang diisi ke 4 kotak secara merata, urutannya tetap
 function bagiKeKotak(daftar) {
-  const kapasitas = [3, 3, 4, 3];
+  const kapasitas = [6, 6, 8, 6]; // total 26
   const jumlah = [0, 0, 0, 0];
   let sisa = daftar.length;
   while (sisa > 0) {
@@ -13,7 +13,14 @@ function bagiKeKotak(daftar) {
     });
   }
   let mulai = 0;
-  return jumlah.map((n) => daftar.slice(mulai, (mulai += n)));
+  return jumlah.map((n, k) => {
+    const isi = daftar.slice(mulai, (mulai += n));
+    if (n === 0) return [];
+    // Satu baris jika cukup, kalau tidak dibagi dua baris
+    if (n <= kapasitas[k] / 2) return [isi];
+    const atas = Math.ceil(n / 2);
+    return [isi.slice(0, atas), isi.slice(atas)];
+  });
 }
 
 export function susunHalaman(data, gambar) {
@@ -28,6 +35,6 @@ export function susunHalaman(data, gambar) {
     tanggal,
     periode: `${BULAN[bulan - 1]} ${tahun}`,
     tugas: String(data.tugas?.[p] ?? '').split('\n').map((t) => t.trim()).filter(Boolean).slice(0, 15),
-    gambar: bagiKeKotak(Array.from({ length: 13 }, (_, i) => gambar[`img_${p}_${i}`]).filter(Boolean))
+    gambar: bagiKeKotak(Array.from({ length: 26 }, (_, i) => gambar[`img_${p}_${i}`]).filter(Boolean))
   }));
 }

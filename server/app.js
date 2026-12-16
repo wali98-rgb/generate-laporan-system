@@ -9,7 +9,7 @@ const app = express();
 const defaults = JSON.parse(readFileSync(new URL('../data/default.json', import.meta.url), 'utf8'));
 const upload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: 500 * 1024, files: 52, fieldSize: 200 * 1024 }
+  limits: { fileSize: 500 * 1024, files: 104, fieldSize: 200 * 1024 }
 });
 
 app.get('/api/default', (req, res) => res.json(defaults));
