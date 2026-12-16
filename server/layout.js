@@ -2,6 +2,20 @@
 export const BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli',
   'Agustus', 'September', 'Oktober', 'November', 'Desember'];
 
+// Sebar gambar yang diisi ke 4 kotak secara merata, urutannya tetap
+function bagiKeKotak(daftar) {
+  const kapasitas = [3, 3, 4, 3];
+  const jumlah = [0, 0, 0, 0];
+  let sisa = daftar.length;
+  while (sisa > 0) {
+    kapasitas.forEach((maks, k) => {
+      if (sisa > 0 && jumlah[k] < maks) { jumlah[k]++; sisa--; }
+    });
+  }
+  let mulai = 0;
+  return jumlah.map((n) => daftar.slice(mulai, (mulai += n)));
+}
+
 export function susunHalaman(data, gambar) {
   const bulan = Number(data.bulan);
   const tahun = Number(data.tahun);
@@ -14,9 +28,6 @@ export function susunHalaman(data, gambar) {
     tanggal,
     periode: `${BULAN[bulan - 1]} ${tahun}`,
     tugas: String(data.tugas?.[p] ?? '').split('\n').map((t) => t.trim()).filter(Boolean).slice(0, 15),
-    gambar: Array.from({ length: 13 }, (_, i) => ({
-      label: `Gambar ${p + 1}.${i + 1}`,
-      buffer: gambar[`img_${p}_${i}`]
-    }))
+    gambar: bagiKeKotak(Array.from({ length: 13 }, (_, i) => gambar[`img_${p}_${i}`]).filter(Boolean))
   }));
 }

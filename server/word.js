@@ -1,6 +1,6 @@
 import {
   AlignmentType, BorderStyle, Document, ImageRun, Packer, PageOrientation, Paragraph,
-  ShadingType, Table, TableCell, TableLayoutType, TableRow, TextRun, VerticalAlign, WidthType
+  Table, TableCell, TableLayoutType, TableRow, TextRun, VerticalAlign, WidthType
 } from 'docx';
 
 const tw = (px) => Math.round(px * 8.419); // koordinat template -> twips
@@ -27,37 +27,14 @@ const kanan = (isi, lebar, opsi) =>
 const baris = (tinggi, cells) =>
   new TableRow({ height: { value: tw(tinggi), rule: 'exact' }, cantSplit: true, children: cells });
 
-// Deretan gambar dibuat sebagai tabel kecil. Slot kosong = kotak abu-abu + label.
+// Deretan gambar di tengah sel. Sel tanpa gambar dibiarkan kosong.
 function selGambar(daftar, lebar, opsi) {
-  const w = daftar.length === 4 ? 140 : 147; // piksel
-  const tanpaGaris = { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' };
-  const sisi = { top: tanpaGaris, bottom: tanpaGaris, left: tanpaGaris, right: tanpaGaris };
-  const kolom = daftar.map(() => w * 15);
-  const dalam = new Table({
+  const w = lebar > 900 ? 140 : 147; // piksel
+  const foto = new Paragraph({
     alignment: AlignmentType.CENTER,
-    layout: TableLayoutType.FIXED,
-    width: { size: w * 15 * daftar.length, type: WidthType.DXA },
-    columnWidths: kolom,
-    margins: { left: 0, right: 0, top: 0, bottom: 0 },
-    borders: { ...sisi, insideHorizontal: tanpaGaris, insideVertical: tanpaGaris },
-    rows: [new TableRow({
-      height: { value: 186 * 15, rule: 'exact' },
-      children: daftar.map((g) => new TableCell({
-        width: { size: w * 15, type: WidthType.DXA },
-        borders: sisi,
-        verticalAlign: VerticalAlign.CENTER,
-        shading: g.buffer ? undefined : { fill: 'D9D9D9', type: ShadingType.CLEAR, color: 'auto' },
-        children: [g.buffer
-          ? new Paragraph({
-              alignment: AlignmentType.CENTER,
-              children: [new ImageRun({ type: 'jpg', data: g.buffer, transformation: { width: w, height: 186 } })]
-            })
-          : p(g.label, { bold: false, size: 18 })]
-      }))
-    })]
+    children: daftar.map((data) => new ImageRun({ type: 'jpg', data, transformation: { width: w, height: 186 } }))
   });
-  // Word mewajibkan paragraf setelah tabel di dalam sel
-  return sel([dalam, new Paragraph({ spacing: { line: 20, lineRule: 'exact' } })], lebar, opsi);
+  return sel([foto], lebar, opsi);
 }
 
 function tabel(data, h) {
@@ -74,8 +51,10 @@ function tabel(data, h) {
     width: { size: tw(1901), type: WidthType.DXA },
     columnWidths: [tw(182), tw(885), tw(834)],
     margins: { left: 0, right: 0, top: 0, bottom: 0 },
-    borders: { top: garis, bottom: garis, left: garis, right: garis,
-      insideHorizontal: garis, insideVertical: garis },
+    borders: {
+      top: garis, bottom: garis, left: garis, right: garis,
+      insideHorizontal: garis, insideVertical: garis
+    },
     rows: [
       baris(76, [sel(data.judul, 1067, { columnSpan: 2 }), kanan(`Nama: ${data.nama}`, 834)]),
       baris(62, [kanan(h.periode, 1067, { columnSpan: 2 }), kanan(`Jabatan: ${data.jabatan}`, 834)]),
@@ -83,10 +62,10 @@ function tabel(data, h) {
       baris(374, [
         sel(h.tanggal, 182, { rowSpan: 2 }),
         sel(tugas.length ? tugas : [p('')], 885, { rowSpan: 2, verticalAlign: VerticalAlign.TOP, margins: { left: 120, right: 120, top: 120 } }),
-        selGambar(g.slice(0, 3), 834)
+        selGambar(g[0], 834)
       ]),
-      baris(373, [selGambar(g.slice(3, 6), 834)]),
-      baris(381, [selGambar(g.slice(6, 10), 1067, { columnSpan: 2 }), selGambar(g.slice(10, 13), 834)])
+      baris(373, [selGambar(g[1], 834)]),
+      baris(381, [selGambar(g[2], 1067, { columnSpan: 2 }), selGambar(g[3], 834)])
     ]
   });
 }

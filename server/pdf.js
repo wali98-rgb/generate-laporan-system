@@ -49,27 +49,21 @@ function gambarHalaman(doc, data, h) {
   kotak(doc, 229, 244, 885, 747);
   daftarTugas(doc, h.tugas);
 
-  kotak(doc, 1114, 244, 834, 374);
-  kotak(doc, 1114, 618, 834, 373);
-  kotak(doc, 47, 991, 1067, 381);
-  kotak(doc, 1114, 991, 834, 381);
-
-  const posisi = [
-    ...[0, 1, 2].map((i) => [1132 + i * 266, 264]),
-    ...[0, 1, 2].map((i) => [1132 + i * 266, 637]),
-    ...[0, 1, 2, 3].map((i) => [72 + i * 254.5, 1014, 254]),
-    ...[0, 1, 2].map((i) => [1132 + i * 266, 1012])
+  // [x, y, lebar, tinggi, lebar gambar] untuk tiap kotak capture
+  const area = [
+    [1114, 244, 834, 374, 266],
+    [1114, 618, 834, 373, 266],
+    [47, 991, 1067, 381, 254],
+    [1114, 991, 834, 381, 266]
   ];
 
-  h.gambar.forEach((g, i) => {
-    const [x, y, w = 266] = posisi[i];
-    if (g.buffer) {
-      doc.image(g.buffer, x, y, { fit: [w, 336], align: 'center', valign: 'center' });
-    } else {
-      doc.rect(x, y, w, 336).fill('#d9d9d9');
-      doc.fillColor('black').font(NORMAL).fontSize(25)
-        .text(g.label, x, y + 156, { width: w, align: 'center' });
-    }
+  area.forEach(([x, y, lebar, tinggi, w], k) => {
+    kotak(doc, x, y, lebar, tinggi);
+    const daftar = h.gambar[k];
+    const awal = x + (lebar - daftar.length * w) / 2; // rata tengah
+    daftar.forEach((buffer, i) => {
+      doc.image(buffer, awal + i * w, y + (tinggi - 336) / 2, { fit: [w, 336], align: 'center', valign: 'center' });
+    });
   });
 }
 
