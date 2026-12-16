@@ -166,7 +166,7 @@
     <h1>Laporan Bulanan BCC</h1>
     <p>Isian tersimpan otomatis di browser ini</p>
   </div>
-</header>
+</header>   
 
 <main class="bungkus">
   <div class="isian">
@@ -304,7 +304,7 @@
   }
   * { box-sizing: border-box; }
   .bungkus { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
-  header { background: var(--tinta); color: white; border-bottom: 4px solid var(--kuning); }
+  header { background: var(--tinta); color: white; border-bottom: 4px solid var(--kuning); margin-bottom: 1rem; }
   header .bungkus { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; padding-block: 20px; }
   h1 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
   header p { margin: 0; color: #b9c8de; font-size: 13px; }
